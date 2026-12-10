@@ -46,6 +46,18 @@ const SERVICE_ACCOUNT_SCOPES = Object.freeze([
   'https://www.googleapis.com/auth/userinfo.email',
 ]);
 
+/**
+ * gRPC keepalive for the Firestore channel. Without it, a connection that a
+ * degraded network silently drops (no FIN, no RST) is never noticed and every
+ * call queued on it hangs; pings make the channel fail and reconnect within
+ * about 30 s instead.
+ */
+export const FIRESTORE_CHANNEL_OPTIONS = Object.freeze({
+  'grpc.keepalive_time_ms': 20_000,
+  'grpc.keepalive_timeout_ms': 10_000,
+  'grpc.keepalive_permit_without_calls': 1,
+});
+
 export interface SelfHostedOptions {
   /** Parsed service-account JSON key of the runtime identity. */
   readonly serviceAccount: Readonly<{
@@ -244,6 +256,7 @@ export function createSelfHostedFactories(options: SelfHostedOptions): Productio
         credentials,
         databaseId: '(default)',
         projectId: config.security.projectId,
+        ...FIRESTORE_CHANNEL_OPTIONS,
       }),
       identity: runtimeIdentity,
       componentBucket: createFileComponentBucket(options.storageDirectory, config.componentBucket),

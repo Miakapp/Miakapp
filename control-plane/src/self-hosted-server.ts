@@ -9,6 +9,7 @@ import {
   routeName,
   takeReadMeterWindow,
 } from './read-meter.js';
+import { RequestWatchdog } from './request-watchdog.js';
 import { createSelfHostedControlPlane } from './self-hosted-runtime.js';
 
 /**
@@ -22,6 +23,8 @@ import { createSelfHostedControlPlane } from './self-hosted-runtime.js';
  *   MIAKAPP_READ_CACHE_TTL_SECONDS       default 1800, 0 to read Firestore every time
  *   MIAKAPP_READ_METER_PORT              default 9464, loopback only: GET /reads
  *                                        (kubectl port-forward), 0 to disable
+ *   MIAKAPP_HEALTH_PORT                  default 8081, GET /healthz for the kubelet
+ *                                        liveness probe (503 once stuck), 0 to disable
  *
  * Every 10 minutes a `miakapp_firestore_reads` log line gives the Firestore
  * reads of the window by route and by collection.
@@ -52,6 +55,7 @@ const controlPlane = await createSelfHostedControlPlane(loaded.document, {
 // read it itself, or every request body looks empty.
 const MAX_BODY_BYTES = 4 * 1024 * 1024;
 
+const watchdog = new RequestWatchdog();
 const port = Number(process.env.PORT ?? 8080);
 const server = createServer((request: IncomingMessage & { rawBody?: Buffer }, response) => {
   const chunks: Buffer[] = [];
@@ -68,6 +72,8 @@ const server = createServer((request: IncomingMessage & { rawBody?: Buffer }, re
   request.on('end', () => {
     if (size > MAX_BODY_BYTES) return;
     request.rawBody = Buffer.concat(chunks);
+    // Armed once the body is in: a slow upload is the client's time, not a stall.
+    watchdog.guard(response);
     meterRequest(
       routeName(request.method ?? 'GET', request.url ?? '/'),
       () => controlPlane.application(request, response),
@@ -93,6 +99,24 @@ if (meterPort > 0) {
     response.writeHead(200, { 'Content-Type': 'application/json' })
       .end(JSON.stringify(readMeterTotals(), null, 2));
   }).listen(meterPort, '127.0.0.1');
+}
+
+const healthPort = Number(process.env.MIAKAPP_HEALTH_PORT ?? 8081);
+if (healthPort > 0) {
+  let reportedStall = false;
+  createServer((request, response) => {
+    if (request.method !== 'GET' || request.url !== '/healthz') {
+      response.writeHead(404).end();
+      return;
+    }
+    const healthy = watchdog.healthy();
+    if (!healthy && !reportedStall) {
+      console.error(JSON.stringify({ event: 'miakapp_control_plane_stalled', timed_out: watchdog.timedOut }));
+    }
+    reportedStall = !healthy;
+    response.writeHead(healthy ? 200 : 503, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' })
+      .end(healthy ? 'ok\n' : 'stalled\n');
+  }).listen(healthPort);
 }
 
 for (const signal of ['SIGTERM', 'SIGINT'] as const) {

@@ -1,5 +1,26 @@
 import type { DocumentReference, DocumentSnapshot } from 'firebase-admin/firestore';
 
+import { apiError } from './errors.js';
+
+/**
+ * Upper bound of one Firestore document read. Concurrent requests share the
+ * read in flight, so a read that never settles (a gRPC channel silently dead
+ * behind a degraded network, the 10/12 incident) used to hold every token
+ * exchange of the home until the pod restarted. Past this delay the read is
+ * abandoned, the request fails as temporarily unavailable and the next one
+ * starts a fresh read.
+ */
+export const DOCUMENT_READ_TIMEOUT_MS = 10_000;
+
+/** Rejects as `temporarily_unavailable` when `promise` takes over `timeoutMs`. */
+export function withDeadline<T>(promise: Promise<T>, timeoutMs: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const deadline = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(apiError('temporarily_unavailable')), timeoutMs);
+  });
+  return Promise.race([promise, deadline]).finally(() => clearTimeout(timer));
+}
+
 /**
  * Short-lived in-memory cache of Firestore document snapshots for the hot,
  * rarely changing reads: home records, home-key records and their index, the
@@ -26,6 +47,7 @@ export class DocumentCache {
   readonly #ttlMs: number;
   readonly #maxEntries: number;
   readonly #now: () => number;
+  readonly #readTimeoutMs: number;
   readonly #entries = new Map<string, { readonly snapshot: DocumentSnapshot; readonly expiresAt: number }>();
   readonly #pending = new Map<string, { readonly epoch: number; readonly promise: Promise<DocumentSnapshot> }>();
   #epoch = 0;
@@ -34,16 +56,20 @@ export class DocumentCache {
     readonly ttlMs: number;
     readonly maxEntries?: number;
     readonly now?: () => number;
+    readonly readTimeoutMs?: number;
   }>) {
     if (!Number.isSafeInteger(options.ttlMs) || options.ttlMs < 0) throw new Error('Invalid cache TTL');
+    const readTimeoutMs = options.readTimeoutMs ?? DOCUMENT_READ_TIMEOUT_MS;
+    if (!Number.isSafeInteger(readTimeoutMs) || readTimeoutMs < 1) throw new Error('Invalid read timeout');
+    this.#readTimeoutMs = readTimeoutMs;
     this.#ttlMs = options.ttlMs;
     this.#maxEntries = options.maxEntries ?? 2_000;
     this.#now = options.now ?? Date.now;
   }
 
   /** A cache that never keeps anything: every call reads Firestore. */
-  static disabled(): DocumentCache {
-    return new DocumentCache({ ttlMs: 0 });
+  static disabled(readTimeoutMs?: number): DocumentCache {
+    return new DocumentCache({ ttlMs: 0, ...(readTimeoutMs === undefined ? {} : { readTimeoutMs }) });
   }
 
   get enabled(): boolean {
@@ -51,7 +77,7 @@ export class DocumentCache {
   }
 
   async get(reference: DocumentReference): Promise<DocumentSnapshot> {
-    if (!this.enabled) return reference.get();
+    if (!this.enabled) return withDeadline(reference.get(), this.#readTimeoutMs);
     const path = reference.path;
     const now = this.#now();
     const cached = this.#entries.get(path);
@@ -63,7 +89,7 @@ export class DocumentCache {
     const pending = this.#pending.get(path);
     if (pending !== undefined && pending.epoch === this.#epoch) return pending.promise;
     const epoch = this.#epoch;
-    const promise = reference.get().then((snapshot) => {
+    const promise = withDeadline(reference.get(), this.#readTimeoutMs).then((snapshot) => {
       if (epoch === this.#epoch) {
         if (this.#entries.size >= this.#maxEntries) {
           const oldest = this.#entries.keys().next();
