@@ -126,7 +126,7 @@ spec:
           image: golang:1.26.6-alpine
           command: [sh, -c, 'mkdir -p /tmp/src && wget -qO- "https://codeload.github.com/Miakapp/Miakapp-Server/tar.gz/$COMMIT" | tar -xz -C /tmp/src --strip-components=1 && cd /tmp/src && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/miakapp-server ./cmd/miakapp-server']
           env:
-            - { name: COMMIT, value: "dca95b69d6a862e1586e30114d89b7255621ecf4" }
+            - { name: COMMIT, value: "b12ce6315aeba57220b62dd3e3f6e3d5ed5edfba" }
             - { name: HOME, value: /tmp }
             - { name: GOCACHE, value: /tmp/gocache }
             - { name: GOPATH, value: /tmp/go }
@@ -163,7 +163,13 @@ spec:
             - { name: MIAKAPP_MAX_QUEUED_BYTES, value: "262144" }
             - { name: MIAKAPP_MAX_AGGREGATE_QUEUED_BYTES, value: "4194304" }
           readinessProbe:
-            tcpSocket: { port: 3000 }
+            httpGet: { path: /ping, port: 3000 }
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /ping, port: 3000 }
+            initialDelaySeconds: 10
+            periodSeconds: 20
+            failureThreshold: 3
           resources:
             requests: { cpu: 20m, memory: 32Mi }
             limits: { memory: 256Mi }
