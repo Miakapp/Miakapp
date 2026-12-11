@@ -8,7 +8,9 @@ metadata:
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: control-plane-components
+  # local-path volume on dac-18-dam since 2026-12-11; the former
+  # control-plane-components claim lived on dac-a48-1 (lossy network).
+  name: control-plane-components-dam
   namespace: miakapp-staging
 spec:
   accessModes: [ReadWriteOnce]
@@ -36,6 +38,13 @@ spec:
         runAsNonRoot: true
         runAsUser: 1000
         fsGroup: 1000
+      # Pinned to dac-18-dam (control-plane/etcd node, like molted-api):
+      # dac-a48-1 drops inbound UDP and stalled outbound calls (2026-12-10).
+      nodeSelector:
+        kubernetes.io/hostname: dac-18-dam
+      tolerations:
+        - { key: node-role.kubernetes.io/control-plane, operator: Exists, effect: NoSchedule }
+        - { key: node-role.kubernetes.io/etcd, operator: Exists, effect: NoExecute }
       # The GHCR packages are private and the cluster has no pull credential,
       # so the pod builds the public source at a pinned commit.
       initContainers:
@@ -100,7 +109,7 @@ spec:
         - name: keys
           secret: { secretName: control-plane-keys, defaultMode: 0400 }
         - name: components
-          persistentVolumeClaim: { claimName: control-plane-components }
+          persistentVolumeClaim: { claimName: control-plane-components-dam }
 ---
 apiVersion: v1
 kind: Service
@@ -129,6 +138,13 @@ spec:
       securityContext:
         runAsNonRoot: true
         runAsUser: 65532
+      # Pinned to dac-18-dam (control-plane/etcd node, like molted-api):
+      # dac-a48-1 drops inbound UDP and stalled outbound calls (2026-12-10).
+      nodeSelector:
+        kubernetes.io/hostname: dac-18-dam
+      tolerations:
+        - { key: node-role.kubernetes.io/control-plane, operator: Exists, effect: NoSchedule }
+        - { key: node-role.kubernetes.io/etcd, operator: Exists, effect: NoExecute }
       initContainers:
         - name: build
           image: golang:1.26.6-alpine
