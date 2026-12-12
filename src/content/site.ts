@@ -95,7 +95,6 @@ export const CONTENT_PAGES: readonly ContentPageMeta[] = [
       fr: 'Pourquoi passer de Home Assistant à Miakapp : ce que vous gardez, ce qu’un agent de code apporte, et comment migrer petit à petit.',
     },
     kind: 'compare',
-    draft: true,
   },
   {
     id: 'compare-jeedom',
@@ -106,7 +105,6 @@ export const CONTENT_PAGES: readonly ContentPageMeta[] = [
       fr: 'Pourquoi passer de Jeedom à Miakapp : plugins et scénarios face à une maison écrite par un agent, et comment migrer petit à petit.',
     },
     kind: 'compare',
-    draft: true,
   },
   {
     id: 'compare-homey',
@@ -117,7 +115,6 @@ export const CONTENT_PAGES: readonly ContentPageMeta[] = [
       fr: 'Pourquoi passer de Homey à Miakapp : une box à 449 € et son catalogue face à une maison construite par un agent, et comment garder votre Homey le temps de migrer.',
     },
     kind: 'compare',
-    draft: true,
   },
   {
     id: 'compare-google-home',
@@ -128,7 +125,6 @@ export const CONTENT_PAGES: readonly ContentPageMeta[] = [
       fr: 'Pourquoi passer de Google Home à Miakapp : routines simples et voix face à une vraie logique, des droits par personne et une interface sur mesure.',
     },
     kind: 'compare',
-    draft: true,
   },
 ];
 
