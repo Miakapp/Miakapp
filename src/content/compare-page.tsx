@@ -9,6 +9,13 @@ export interface CompareRow {
   readonly miakapp: string;
 }
 
+/** One strength of the other product, then how Miakapp goes further on it. */
+export interface CompareStrength {
+  readonly point: string;
+  readonly them: string;
+  readonly miakapp: string;
+}
+
 export interface CompareCopy {
   readonly kicker: string;
   readonly title: string;
@@ -18,10 +25,8 @@ export interface CompareCopy {
   readonly summary: readonly string[];
   readonly tableTitle: string;
   readonly rows: readonly CompareRow[];
-  readonly themBetterTitle: string;
-  readonly themBetter: readonly string[];
-  readonly miakappDifferentTitle: string;
-  readonly miakappDifferent: readonly string[];
+  readonly strengthsTitle: string;
+  readonly strengths: readonly CompareStrength[];
   readonly togetherTitle: string;
   readonly together: readonly string[];
   readonly chooseTitle: string;
@@ -41,6 +46,7 @@ export interface Comparison {
 const WORDS = {
   fr: {
     criterion: 'Critère',
+    further: 'Miakapp va plus loin',
     sources: 'Sources',
     checked: 'Informations vérifiées en',
     closingTitle: 'Essayez avec votre agent',
@@ -50,6 +56,7 @@ const WORDS = {
   },
   en: {
     criterion: 'Criterion',
+    further: 'Miakapp goes further',
     sources: 'Sources',
     checked: 'Information checked in',
     closingTitle: 'Try it with your agent',
@@ -61,10 +68,6 @@ const WORDS = {
 
 function month(value: string, locale: Locale): string {
   return new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${value}-01T00:00:00Z`));
-}
-
-function List({ items }: { readonly items: readonly string[] }): React.JSX.Element {
-  return <ul className="content-list">{items.map((text) => <li key={text}><Cited text={text} /></li>)}</ul>;
 }
 
 export function ComparePage({ comparison, locale }: { readonly comparison: Comparison; readonly locale: Locale }): React.JSX.Element {
@@ -107,13 +110,16 @@ export function ComparePage({ comparison, locale }: { readonly comparison: Compa
       </section>
 
       <section className="content-section">
-        <h2>{copy.themBetterTitle}</h2>
-        <List items={copy.themBetter} />
-      </section>
-
-      <section className="content-section">
-        <h2>{copy.miakappDifferentTitle}</h2>
-        <List items={copy.miakappDifferent} />
+        <h2>{copy.strengthsTitle}</h2>
+        <div className="content-strengths">
+          {copy.strengths.map((strength) => (
+            <article className="content-strength glass" key={strength.point}>
+              <h3>{strength.point}</h3>
+              <p><Cited text={strength.them} /></p>
+              <p className="content-strength__further"><strong>{words.further}</strong> <Cited text={strength.miakapp} /></p>
+            </article>
+          ))}
+        </div>
       </section>
 
       <section className="content-section">

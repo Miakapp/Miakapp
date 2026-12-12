@@ -23,7 +23,7 @@ const COPY: Record<Locale, HubCopy> = {
     guidesTitle: 'Guides par appareil',
     compareTitle: 'Comparatifs',
     nextTitle: 'Bientôt',
-    nextLede: 'D’autres guides par appareil et des comparatifs honnêtes, toujours sourcés. Puis des histoires vraies de maisons construites avec Miakapp.',
+    nextLede: 'D’autres guides par appareil et d’autres comparatifs, toujours sourcés. Puis des histoires vraies de maisons construites avec Miakapp.',
     soon: 'Bientôt',
   },
   en: {
@@ -34,7 +34,7 @@ const COPY: Record<Locale, HubCopy> = {
     guidesTitle: 'Device guides',
     compareTitle: 'Comparisons',
     nextTitle: 'Coming soon',
-    nextLede: 'More device guides and honest comparisons, always sourced. Then true stories of homes built with Miakapp.',
+    nextLede: 'More device guides and comparisons, always sourced. Then true stories of homes built with Miakapp.',
     soon: 'Soon',
   },
 };

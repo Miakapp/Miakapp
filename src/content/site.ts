@@ -91,44 +91,40 @@ export const CONTENT_PAGES: readonly ContentPageMeta[] = [
     path: { en: '/compare/home-assistant', fr: '/fr/comparatif/home-assistant' },
     title: { en: 'Miakapp vs Home Assistant', fr: 'Miakapp ou Home Assistant' },
     description: {
-      en: 'An honest comparison of Miakapp and Home Assistant: what Home Assistant does better, where Miakapp differs, and how to use both.',
-      fr: 'Comparatif honnête entre Miakapp et Home Assistant : ce que Home Assistant fait mieux, où Miakapp diffère, et comment utiliser les deux.',
+      en: 'Why move from Home Assistant to Miakapp: what you keep, what a coding agent adds, and how to migrate step by step.',
+      fr: 'Pourquoi passer de Home Assistant à Miakapp : ce que vous gardez, ce qu’un agent de code apporte, et comment migrer petit à petit.',
     },
     kind: 'compare',
-    draft: true,
   },
   {
     id: 'compare-jeedom',
     path: { en: '/compare/jeedom', fr: '/fr/comparatif/jeedom' },
     title: { en: 'Miakapp vs Jeedom', fr: 'Miakapp ou Jeedom' },
     description: {
-      en: 'An honest comparison of Miakapp and Jeedom: plugins and scenarios against a home written by an agent, and how to use both.',
-      fr: 'Comparatif honnête entre Miakapp et Jeedom : plugins et scénarios face à une maison écrite par un agent, et comment utiliser les deux.',
+      en: 'Why move from Jeedom to Miakapp: plugins and scenarios against a home written by an agent, and how to migrate step by step.',
+      fr: 'Pourquoi passer de Jeedom à Miakapp : plugins et scénarios face à une maison écrite par un agent, et comment migrer petit à petit.',
     },
     kind: 'compare',
-    draft: true,
   },
   {
     id: 'compare-homey',
     path: { en: '/compare/homey', fr: '/fr/comparatif/homey' },
     title: { en: 'Miakapp vs Homey', fr: 'Miakapp ou Homey' },
     description: {
-      en: 'An honest comparison of Miakapp and Homey: an all-in-one box against a foundation an agent builds on, with prices.',
-      fr: 'Comparatif honnête entre Miakapp et Homey : une box tout-en-un face à un socle sur lequel un agent construit, prix compris.',
+      en: 'Why move from Homey to Miakapp: a €449 box and its catalogue against a home an agent builds, and how to keep your Homey while you migrate.',
+      fr: 'Pourquoi passer de Homey à Miakapp : une box à 449 € et son catalogue face à une maison construite par un agent, et comment garder votre Homey le temps de migrer.',
     },
     kind: 'compare',
-    draft: true,
   },
   {
     id: 'compare-google-home',
     path: { en: '/compare/google-home', fr: '/fr/comparatif/google-home' },
     title: { en: 'Miakapp vs Google Home', fr: 'Miakapp ou Google Home' },
     description: {
-      en: 'An honest comparison of Miakapp and Google Home: simple routines and voice against custom logic, rights and interface.',
-      fr: 'Comparatif honnête entre Miakapp et Google Home : routines simples et voix face à une logique, des droits et une interface sur mesure.',
+      en: 'Why move from Google Home to Miakapp: simple routines and voice against real logic, per-person rights and a custom interface.',
+      fr: 'Pourquoi passer de Google Home à Miakapp : routines simples et voix face à une vraie logique, des droits par personne et une interface sur mesure.',
     },
     kind: 'compare',
-    draft: true,
   },
 ];
 
