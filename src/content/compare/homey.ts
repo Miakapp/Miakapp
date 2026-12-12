@@ -28,7 +28,7 @@ export const HOMEY_COMPARISON: Comparison = {
       kicker: 'Comparatif · Homey',
       title: 'Miakapp ou Homey ?',
       titleAccent: 'Homey',
-      lede: 'Homey vend une jolie box à 449 €, mais votre maison reste limitée à son catalogue d’applications et à ce que ses Flows savent exprimer ; avec Miakapp, un agent de code écrit tout ce qu’il faut, sans ce plafond. Ce que Homey fait bien, pourquoi passer à Miakapp, et comment garder votre Homey le temps de migrer.',
+      lede: 'Homey réunit toutes les radios dans une jolie box et plus de 1 000 marques dans son catalogue ; Miakapp va plus loin, avec un agent de code qui écrit l’intégration de n’importe quel appareil et une app faite pour votre maison, sans box à 449 €. Ses points forts un par un, comment Miakapp les dépasse, et comment garder votre Homey le temps de migrer.',
       summaryTitle: 'En bref',
       summary: [
         'Homey, de la société Athom, dont LG détient 80 % depuis 2024, vend une box tout-en-un, la Homey Pro, et une offre cloud [1][2]. On ajoute des appareils par des applications, on automatise avec des Flows, et tout fonctionne sans entretien.',
@@ -46,19 +46,14 @@ export const HOMEY_COMPARISON: Comparison = {
         { criterion: 'Abonnements', them: 'Pas d’abonnement avec la Pro selon les tests ; Homey Cloud gratuit jusqu’à 5 appareils, Premium à 2,99 € par mois ; serveur auto-hébergé payant [5][6][7].', miakapp: 'Un agent de code, donc un abonnement à un service d’IA.' },
         { criterion: 'Ouverture', them: 'Web API OAuth, SDK d’applications en JavaScript ou TypeScript, serveur MCP ; sur Homey Cloud, seules les applications officielles [13][14][15][17].', miakapp: 'Votre code dans votre dépôt ; le code de Miakapp est public.' },
       ],
-      themBetterTitle: 'Ce que Homey fait bien',
-      themBetter: [
-        'Tout dans une boîte : la Homey Pro réunit la plupart des radios de la maison, sans adaptateur à acheter [8].',
-        'La finition : une application soignée et une installation simple, sans entretien [16].',
-        'Un support long : les Homey Pro sont annoncées comme suivies au moins jusqu’en 2031 [2].',
-        'Pas besoin d’un agent ni d’un abonnement à une IA pour démarrer.',
-      ],
-      miakappDifferentTitle: 'Pourquoi passer à Miakapp',
-      miakappDifferent: [
-        'Pas de catalogue : un appareil sans application Homey n’est pas une impasse, l’agent cherche comment il communique.',
-        'Une interface à vous plutôt qu’une application d’éditeur, avec des écrans pour chaque personne.',
-        'Pas de box à 449 € : un Raspberry Pi ou un mini-PC, et seulement les radios dont vous avez besoin [3].',
-        'Une logique sans limite d’éditeur : le code fait ce que les Flows ne savent pas faire.',
+      strengthsTitle: 'Ses points forts, et comment Miakapp va plus loin',
+      strengths: [
+        { point: 'Toutes les radios dans une boîte', them: 'La Homey Pro réunit Zigbee, Z-Wave, Thread, Matter, 433 MHz, infrarouge et Bluetooth [8].', miakapp: 'Vous n’achetez que les radios dont vous avez besoin, sur un Raspberry Pi ou un mini-PC, plutôt qu’une box à 449 € [3] ; et l’agent écrit le code qui les pilote.' },
+        { point: 'Plus de 1 000 marques', them: 'Des applications Homey pour plus de 1 000 marques [2].', miakapp: 'Pas de catalogue à consulter : pour un appareil sans application Homey, l’agent cherche comment il communique et écrit son intégration.' },
+        { point: 'Des Flows faciles', them: 'Des Flows, des Advanced Flows et HomeyScript en JavaScript [9][10].', miakapp: 'Vous ne dessinez plus de Flows : vous décrivez la règle, l’agent l’écrit en code, avec des tests et toutes les exceptions qu’il faut.' },
+        { point: 'Une application soignée', them: 'Une application finie, avec des tableaux de bord à widgets [11][16].', miakapp: 'Une application écrite pour votre maison, différente pour chaque habitant si vous le voulez, et modifiée sur simple demande.' },
+        { point: 'Des rôles par personne', them: 'Propriétaire, gestionnaire, utilisateur et invité [12].', miakapp: 'Des droits par habitant et par appareil, vérifiés par le code de la maison.' },
+        { point: 'Une IA branchée', them: 'Un serveur MCP qui laisse une IA commander la maison [15].', miakapp: 'L’agent ne se contente pas de commander : il construit la maison, et la change quand vous le demandez.' },
       ],
       togetherTitle: 'Migrer petit à petit',
       together: [
@@ -72,7 +67,7 @@ export const HOMEY_COMPARISON: Comparison = {
       kicker: 'Comparison · Homey',
       title: 'Miakapp or Homey?',
       titleAccent: 'Homey',
-      lede: 'Homey sells a good-looking €449 box, but your home stays limited to its app catalogue and to what its Flows can express; with Miakapp, a coding agent writes whatever is needed, with no such ceiling. What Homey does well, why move to Miakapp, and how to keep your Homey while you migrate.',
+      lede: 'Homey brings every radio together in a good-looking box and over 1,000 brands in its catalogue; Miakapp goes further, with a coding agent that writes the integration for any device and an app made for your home, with no €449 box. Its strengths one by one, how Miakapp goes beyond them, and how to keep your Homey while you migrate.',
       summaryTitle: 'In short',
       summary: [
         'Homey, from Athom, 80% owned by LG since 2024, sells an all-in-one box, the Homey Pro, and a cloud offer [1][2]. You add devices through apps, automate with Flows, and everything runs without maintenance.',
@@ -90,19 +85,14 @@ export const HOMEY_COMPARISON: Comparison = {
         { criterion: 'Subscriptions', them: 'No subscription with the Pro according to reviews; Homey Cloud free up to 5 devices, Premium at €2.99 a month; paid self-hosted server [5][6][7].', miakapp: 'A coding agent, so an AI service subscription.' },
         { criterion: 'Openness', them: 'OAuth Web API, apps SDK in JavaScript or TypeScript, MCP server; on Homey Cloud, official apps only [13][14][15][17].', miakapp: 'Your code in your repository; Miakapp’s code is public.' },
       ],
-      themBetterTitle: 'What Homey does well',
-      themBetter: [
-        'Everything in one box: the Homey Pro brings most of the home’s radios together, with no adapter to buy [8].',
-        'Polish: a refined app and simple setup, with no maintenance [16].',
-        'Long support: Homey Pro models are announced as supported until at least 2031 [2].',
-        'No agent or AI subscription needed to get started.',
-      ],
-      miakappDifferentTitle: 'Why move to Miakapp',
-      miakappDifferent: [
-        'No catalogue: a device without a Homey app is not a dead end, the agent finds out how it communicates.',
-        'An interface of your own rather than a vendor’s app, with screens for each person.',
-        'No €449 box: a Raspberry Pi or a mini PC, and only the radios you need [3].',
-        'Logic with no editor ceiling: code does what Flows cannot.',
+      strengthsTitle: 'Its strengths, and how Miakapp goes further',
+      strengths: [
+        { point: 'Every radio in one box', them: 'The Homey Pro brings Zigbee, Z-Wave, Thread, Matter, 433 MHz, infrared and Bluetooth together [8].', miakapp: 'You only buy the radios you need, on a Raspberry Pi or a mini PC, rather than a €449 box [3]; and the agent writes the code that drives them.' },
+        { point: 'Over 1,000 brands', them: 'Homey apps for more than 1,000 brands [2].', miakapp: 'No catalogue to check: for a device with no Homey app, the agent finds out how it communicates and writes its integration.' },
+        { point: 'Easy Flows', them: 'Flows, Advanced Flows and HomeyScript in JavaScript [9][10].', miakapp: 'No more drawing Flows: you describe the rule, the agent writes it in code, with tests and every exception you need.' },
+        { point: 'A polished app', them: 'A finished app with widget dashboards [11][16].', miakapp: 'An app written for your home, different for each person if you want, and changed on request.' },
+        { point: 'Roles per person', them: 'Owner, manager, user and guest [12].', miakapp: 'Rights per person and per device, enforced by the home’s code.' },
+        { point: 'AI plugged in', them: 'An MCP server that lets an AI control the home [15].', miakapp: 'The agent does not just control the home: it builds it, and changes it when you ask.' },
       ],
       togetherTitle: 'Migrating step by step',
       together: [

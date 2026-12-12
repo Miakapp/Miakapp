@@ -527,7 +527,8 @@ a.locale-switch__option {
 .content-section > .content-list,
 .content-section > .content-chat,
 .content-section > .content-toc,
-.content-section > .content-sources {
+.content-section > .content-sources,
+.content-section > .content-strengths {
   max-width: var(--content-read);
   margin-inline: auto;
 }
@@ -658,4 +659,52 @@ a.locale-switch__option {
 
 .content-compare .content-table tbody tr:last-child > * {
   border-bottom: 0;
+}
+
+.content-strengths {
+  display: grid;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.content-strength {
+  position: relative;
+  padding: 26px 28px;
+  border-radius: 28px;
+}
+
+.content-strength > * {
+  position: relative;
+  z-index: 1;
+}
+
+.content-strength h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.content-strength p {
+  margin: 10px 0 0;
+  color: var(--lumiere-muted);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.content-strength p.content-strength__further {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(10, 16, 36, 0.08);
+  color: var(--lumiere-ink, #0a1024);
+}
+
+.content-strength__further strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1d2b57;
 }

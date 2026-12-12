@@ -27,7 +27,7 @@ export const GOOGLE_HOME_COMPARISON: Comparison = {
       kicker: 'Comparatif · Google Home',
       title: 'Miakapp ou Google Home ?',
       titleAccent: 'Google Home',
-      lede: 'Google Home suffit pour allumer une lampe à la voix, mais Google lui-même déconseille ses automatisations pour la sécurité et il ne connaît que deux rôles ; dès que vous voulez une vraie maison connectée, Miakapp va beaucoup plus loin. Ce que Google Home fait bien, pourquoi passer à Miakapp, et comment garder la voix pendant la migration.',
+      lede: 'Google Home est simple et branche vos appareils en quelques touches ; Miakapp va plus loin sur chacun de ses points forts : de vraies règles, des droits par personne, une app faite pour votre maison, et une maison qui tourne chez vous. Ses points forts un par un, comment Miakapp les dépasse, et comment garder la voix pendant la migration.',
       summaryTitle: 'En bref',
       summary: [
         'Google Home est l’application grand public par excellence : on ajoute des appareils compatibles, on crée des routines, on parle à Gemini. L’application et les routines de base sont gratuites ; Gemini, l’aide à la création d’automatisations et l’historique des caméras passent par l’abonnement Google Home Premium [1].',
@@ -45,19 +45,14 @@ export const GOOGLE_HOME_COMPARISON: Comparison = {
         { criterion: 'Ouverture', them: 'Home APIs pour applications mobiles ; serveur MCP en accès anticipé, aux États-Unis, pour Premium Advanced [12][14].', miakapp: 'Votre code, votre dépôt ; le code de Miakapp est public.' },
         { criterion: 'Prix', them: 'Application gratuite ; Premium à 10 € ou 18 € par mois [2].', miakapp: 'Une machine allumée en permanence et un agent de code, donc un abonnement à un service d’IA.' },
       ],
-      themBetterTitle: 'Ce que Google Home fait bien',
-      themBetter: [
-        'La simplicité : rien à installer chez soi au-delà des appareils et, pour Matter, d’un hub Google [3].',
-        'La voix : Gemini pour la maison, en français [4].',
-        'Le prix d’entrée : l’application et les routines de base sont gratuites [1].',
-        'Le branchement immédiat : la plupart des appareils grand public s’ajoutent en quelques touches, en Matter ou via le cloud de leur fabricant [3][5].',
-      ],
-      miakappDifferentTitle: 'Pourquoi passer à Miakapp',
-      miakappDifferent: [
-        'De la vraie logique : météo, tarifs, agenda, présence, historique, exceptions ; Google indique que ses automatisations ne sont pas faites pour la sécurité [6].',
-        'Des droits fins : un enfant qui n’a que sa lampe, un invité qui n’a le portail qu’en journée, là où Google Home n’a que deux rôles [9][10].',
-        'Votre interface, pas celle de Google : des écrans pensés pour chaque personne de la maison.',
-        'Moins de dépendance : un appareil arrêté par son fabricant ou une panne du cloud ne vous laisse pas sans rien [15][16].',
+      strengthsTitle: 'Ses points forts, et comment Miakapp va plus loin',
+      strengths: [
+        { point: 'La simplicité', them: 'Rien à installer chez soi au-delà des appareils et, pour Matter, d’un hub Google [3].', miakapp: 'Vous ne configurez rien non plus : vous demandez, l’agent construit et vous montre le résultat dans l’app.' },
+        { point: 'Le branchement immédiat', them: 'La plupart des appareils grand public s’ajoutent en quelques touches, en Matter ou via le cloud de leur fabricant [3][5].', miakapp: 'Vos appareils Matter se branchent aussi, et l’agent va au-delà de la compatibilité officielle : il écrit l’intégration de tout ce qui communique.' },
+        { point: 'Gemini pour créer', them: '« Aide-moi à créer » rédige des automatisations avec Gemini, avec l’abonnement Premium [8].', miakapp: 'L’agent écrit de vraies règles, avec météo, tarifs, agenda, présence et exceptions, les teste et les vérifie sur l’app réelle ; Google indique que ses automatisations ne sont pas faites pour la sécurité [6].' },
+        { point: 'Une maison partagée', them: 'Un administrateur et des membres [9].', miakapp: 'Des droits par habitant et par appareil : un enfant qui n’a que sa lampe, un invité qui n’a le portail qu’en journée ; Google Home n’a que deux rôles et pas de rôle invité [9][10].' },
+        { point: 'Une application familière', them: 'Favoris et Spaces dans l’application Google Home [11].', miakapp: 'Une application écrite pour votre maison, avec des écrans pensés pour chaque personne.' },
+        { point: 'L’infrastructure de Google', them: 'Le cloud de Google fait tourner la maison et ses appareils [5].', miakapp: 'Le coordinateur tourne chez vous et l’app peut être servie sur le réseau local : une panne du cloud ou un appareil abandonné par son fabricant ne vous laisse pas sans rien [15][16].' },
       ],
       togetherTitle: 'Migrer petit à petit',
       together: [
@@ -72,7 +67,7 @@ export const GOOGLE_HOME_COMPARISON: Comparison = {
       kicker: 'Comparison · Google Home',
       title: 'Miakapp or Google Home?',
       titleAccent: 'Google Home',
-      lede: 'Google Home is fine for turning on a lamp by voice, but Google itself says its automations are not meant for safety and it only knows two roles; as soon as you want a real smart home, Miakapp goes much further. What Google Home does well, why move to Miakapp, and how to keep voice control while you migrate.',
+      lede: 'Google Home is simple and connects your devices in a few taps; Miakapp goes further on each of its strengths: real rules, rights per person, an app made for your home, and a home that runs at your place. Its strengths one by one, how Miakapp goes beyond them, and how to keep voice control while you migrate.',
       summaryTitle: 'In short',
       summary: [
         'Google Home is the mainstream app: add compatible devices, create routines, talk to Gemini. The app and basic routines are free; Gemini, help creating automations and camera history come with the Google Home Premium subscription [1].',
@@ -90,19 +85,14 @@ export const GOOGLE_HOME_COMPARISON: Comparison = {
         { criterion: 'Openness', them: 'Home APIs for mobile apps; MCP server in early access, US only, for Premium Advanced [12][14].', miakapp: 'Your code, your repository; Miakapp’s code is public.' },
         { criterion: 'Price', them: 'Free app; Premium at €10 or €18 a month [2].', miakapp: 'A machine that stays on and a coding agent, so an AI service subscription.' },
       ],
-      themBetterTitle: 'What Google Home does well',
-      themBetter: [
-        'Simplicity: nothing to install at home beyond the devices and, for Matter, a Google hub [3].',
-        'Voice: Gemini for Home [4].',
-        'Entry price: the app and basic routines are free [1].',
-        'Instant setup: most consumer devices are added in a few taps, through Matter or their maker’s cloud [3][5].',
-      ],
-      miakappDifferentTitle: 'Why move to Miakapp',
-      miakappDifferent: [
-        'Real logic: weather, tariffs, calendar, presence, history, exceptions; Google states its automations are not meant for safety [6].',
-        'Fine-grained rights: a child who only gets their lamp, a guest who only gets the gate during the day, where Google Home has two roles [9][10].',
-        'Your interface, not Google’s: screens designed for each person in the home.',
-        'Less dependence: a device dropped by its maker or a cloud outage does not leave you with nothing [15][16].',
+      strengthsTitle: 'Its strengths, and how Miakapp goes further',
+      strengths: [
+        { point: 'Simplicity', them: 'Nothing to install at home beyond the devices and, for Matter, a Google hub [3].', miakapp: 'You configure nothing either: you ask, the agent builds and shows you the result in the app.' },
+        { point: 'Instant setup', them: 'Most consumer devices are added in a few taps, through Matter or their maker’s cloud [3][5].', miakapp: 'Your Matter devices connect too, and the agent goes beyond official compatibility: it writes the integration for anything that communicates.' },
+        { point: 'Gemini to create', them: '“Help me create” drafts automations with Gemini, with the Premium subscription [8].', miakapp: 'The agent writes real rules, with weather, tariffs, calendar, presence and exceptions, tests them and checks them on the real app; Google states its automations are not meant for safety [6].' },
+        { point: 'A shared home', them: 'An administrator and members [9].', miakapp: 'Rights per person and per device: a child who only gets their lamp, a guest who only gets the gate during the day; Google Home has two roles and no guest role [9][10].' },
+        { point: 'A familiar app', them: 'Favorites and Spaces in the Google Home app [11].', miakapp: 'An app written for your home, with screens designed for each person.' },
+        { point: 'Google’s infrastructure', them: 'Google’s cloud runs the home and its devices [5].', miakapp: 'The coordinator runs at home and the app can be served on the local network: a cloud outage or a device dropped by its maker does not leave you with nothing [15][16].' },
       ],
       togetherTitle: 'Migrating step by step',
       together: [
